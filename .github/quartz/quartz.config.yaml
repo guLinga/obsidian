@@ -236,7 +236,7 @@ plugins:
       priority: 10
 
   - source: "@quartz-community/footer"
-    enabled: true
+    enabled: false
     options:
       links: {}
     layout:
