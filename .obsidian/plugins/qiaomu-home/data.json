@@ -19,14 +19,14 @@
     "localChosenOn": "",
     "localSelectionKey": "",
     "current": {
-      "id": "curated:uOi3lg8fGl4",
-      "url": "https://images.unsplash.com/photo-1473800447596-01729482b8eb",
-      "author": "Sam Ferrara",
-      "authorUrl": "https://unsplash.com/@samferrara?utm_source=qiaomu_home&utm_medium=referral",
-      "page": "https://unsplash.com/photos/uOi3lg8fGl4?utm_source=qiaomu_home&utm_medium=referral",
-      "color": "#262640"
+      "id": "curated:z_f2JrBRbOg",
+      "url": "https://images.unsplash.com/photo-1603979649806-5299879db16b",
+      "author": "Ansgar Scheffold",
+      "authorUrl": "https://unsplash.com/@ansgarscheffold?utm_source=qiaomu_home&utm_medium=referral",
+      "page": "https://unsplash.com/photos/z_f2JrBRbOg?utm_source=qiaomu_home&utm_medium=referral",
+      "color": "#26260c"
     },
-    "chosenOn": "2026-12-01"
+    "chosenOn": "2026-12-03"
   },
   "actions": [
     "builtin:daily",
