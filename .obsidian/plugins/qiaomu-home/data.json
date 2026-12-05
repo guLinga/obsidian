@@ -3,7 +3,7 @@
   "openOnStartup": true,
   "replaceNewTab": true,
   "headline": "custom",
-  "customHeadline": "IGNORE",
+  "customHeadline": "ignore",
   "wallpaper": {
     "source": "local",
     "rotation": "daily",
