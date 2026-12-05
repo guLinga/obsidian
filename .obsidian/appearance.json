@@ -1,5 +1,8 @@
 {
   "theme": "moonstone",
   "textFontFamily": "TsangerYuYangT,PingFang SC,Hannotate SC",
-  "showRibbon": true
+  "showRibbon": true,
+  "accentColor": "",
+  "cssTheme": "",
+  "translucency": false
 }

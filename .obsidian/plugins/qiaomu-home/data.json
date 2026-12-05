@@ -1,32 +1,32 @@
 {
-  "language": "auto",
+  "language": "zh",
   "openOnStartup": true,
   "replaceNewTab": true,
-  "headline": "clock",
-  "customHeadline": "",
+  "headline": "custom",
+  "customHeadline": "IGNORE",
   "wallpaper": {
-    "source": "curated",
+    "source": "local",
     "rotation": "daily",
     "dim": 0.35,
     "unsplashSecret": "",
     "query": "nature landscape",
-    "localPath": "",
-    "localMode": "folder",
+    "localPath": "attachments/ignore.jpeg",
+    "localMode": "file",
     "localFolder": "",
     "localRecursive": false,
     "localCurrent": "",
     "localSeen": [],
     "localChosenOn": "",
-    "localSelectionKey": "",
+    "localSelectionKey": "[\"\",false]",
     "current": {
-      "id": "curated:z_f2JrBRbOg",
-      "url": "https://images.unsplash.com/photo-1603979649806-5299879db16b",
-      "author": "Ansgar Scheffold",
-      "authorUrl": "https://unsplash.com/@ansgarscheffold?utm_source=qiaomu_home&utm_medium=referral",
-      "page": "https://unsplash.com/photos/z_f2JrBRbOg?utm_source=qiaomu_home&utm_medium=referral",
-      "color": "#26260c"
+      "id": "curated:sO-JmQj95ec",
+      "url": "https://images.unsplash.com/photo-1492724724894-7464c27d0ceb",
+      "author": "Kevin Lanceplaine",
+      "authorUrl": "https://unsplash.com/@lanceplaine?utm_source=qiaomu_home&utm_medium=referral",
+      "page": "https://unsplash.com/photos/sO-JmQj95ec?utm_source=qiaomu_home&utm_medium=referral",
+      "color": "#262640"
     },
-    "chosenOn": "2026-12-03"
+    "chosenOn": "2026-12-04"
   },
   "actions": [
     "builtin:daily",
@@ -41,7 +41,7 @@
   "homePageId": "home",
   "homeShortcutsSeeded": true,
   "shortcutFavicons": true,
-  "activePageId": "focus",
+  "activePageId": "home",
   "pages": [
     {
       "id": "home",
@@ -73,6 +73,82 @@
               "icon": "favicon"
             }
           ]
+        },
+        {
+          "id": "0c8cb247-73a3-4f0c-b655-c0f70c8af0f9",
+          "name": "常用入口",
+          "items": [
+            {
+              "id": "98ce0c88-5569-4722-87e3-bc01546f5b43",
+              "kind": "url",
+              "target": "https://gulinga.github.io/obsidian/",
+              "name": "obsidian web",
+              "icon": "globe"
+            },
+            {
+              "id": "60dfff7d-722e-4207-bc91-fb670202592d",
+              "kind": "url",
+              "target": "https://moo.disciplecollege.org/my/",
+              "name": "小猫",
+              "icon": "favicon"
+            },
+            {
+              "id": "c78089e2-9160-4654-92e8-28fe45d60e85",
+              "kind": "url",
+              "target": "https://disciplecollege.org/home/allcourse/bachelor/bs-l/",
+              "name": "研究学士",
+              "icon": "graduation-cap"
+            },
+            {
+              "id": "366187c8-7b76-4a45-8ce4-7a21b308caef",
+              "kind": "url",
+              "target": "http://103.143.81.181/legacy.html",
+              "name": "书籍一",
+              "icon": "book-open"
+            },
+            {
+              "id": "77632a14-7c74-40b5-af44-f08ac52be8c1",
+              "kind": "url",
+              "target": "http://85.189.89.208/#search",
+              "name": "书籍二",
+              "icon": "book-open"
+            },
+            {
+              "id": "7af9bb1c-7b4e-4559-8eab-93a615f6e2f7",
+              "kind": "url",
+              "target": "http://103.143.81.181/#search",
+              "name": "书籍三",
+              "icon": "book-open"
+            },
+            {
+              "id": "a5fe2fb8-d9be-4487-969e-20b19fd7fcfd",
+              "kind": "url",
+              "target": "http://www.https.ng/",
+              "name": "书籍四",
+              "icon": "book-open"
+            },
+            {
+              "id": "213271da-3c97-4e46-8b2c-1a37ae85a2ae",
+              "kind": "url",
+              "target": "https://holybible.com.cn/matthew/1.htm",
+              "name": "交叉引用",
+              "icon": "pencil"
+            },
+            {
+              "id": "c24f9a09-67b1-4f5d-9ae8-4f78f2977e8c",
+              "kind": "url",
+              "target": "https://tool.xuecan.net/fanti/",
+              "name": "繁体简体转换器",
+              "icon": "link"
+            },
+            {
+              "id": "134e0e16-a8af-4875-a9e7-83cde42cf3f5",
+              "kind": "url",
+              "target": "https://mineru.net/OpenSourceTools/Extractor",
+              "name": "mineru",
+              "icon": "star"
+            }
+          ]
         }
       ],
       "moduleOptions": {
@@ -85,16 +161,34 @@
           "limit": 3
         },
         "quick-capture": {
-          "visible": true,
+          "visible": false,
           "limit": 3
         },
         "recent": {
-          "visible": true,
+          "visible": false,
           "limit": 3
         },
         "shortcut:home-shortcuts": {
+          "visible": false,
+          "limit": 3
+        },
+        "inbox-preview": {
+          "visible": false,
+          "limit": 3
+        },
+        "shortcut:0c8cb247-73a3-4f0c-b655-c0f70c8af0f9": {
           "visible": true,
           "limit": 3
+        },
+        "weather": {
+          "visible": true,
+          "limit": 3,
+          "countryCode": "CN",
+          "location": {
+            "name": "昌平区",
+            "latitude": 40.22303,
+            "longitude": 116.24584
+          }
         }
       },
       "moduleOrder": [
@@ -102,7 +196,10 @@
         "todo",
         "quick-capture",
         "recent",
-        "shortcut:home-shortcuts"
+        "shortcut:home-shortcuts",
+        "inbox-preview",
+        "shortcut:0c8cb247-73a3-4f0c-b655-c0f70c8af0f9",
+        "weather"
       ],
       "defaultVisible": false,
       "showRecommendations": false
