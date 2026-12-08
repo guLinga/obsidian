@@ -6,6 +6,7 @@
       {
         "id": "52550234224a8b99",
         "type": "tabs",
+        "dimension": 51.122625215889464,
         "children": [
           {
             "id": "c34fdbbd79509cd2",
@@ -13,12 +14,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "书籍/伯克富《系统神学》/伯克富，系统神学导论 ，114-118。.md",
+                "file": "书籍/伯克富《系统神学》/伯克富，系统神学导论 ，200-211。.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "伯克富，系统神学导论 ，114-118。"
+              "title": "伯克富，系统神学导论 ，200-211。"
             }
           }
         ]
@@ -26,6 +27,7 @@
       {
         "id": "71e1b49504e47008",
         "type": "tabs",
+        "dimension": 48.877374784110536,
         "children": [
           {
             "id": "d9c1a881f9b75d6a",
@@ -33,12 +35,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "书籍/伯克富《系统神学》/伯克富，系统神学导论 ，114-118。.md",
+                "file": "书籍/伯克富《系统神学》/伯克富，系统神学导论 ，200-211。.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "伯克富，系统神学导论 ，114-118。"
+              "title": "伯克富，系统神学导论 ，200-211。"
             }
           }
         ]
@@ -182,7 +184,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "书籍/伯克富《系统神学》/伯克富，系统神学导论 ，114-118。.md",
+                "file": "书籍/伯克富《系统神学》/伯克富，系统神学导论 ，200-211。.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -252,9 +254,9 @@
   },
   "active": "d9c1a881f9b75d6a",
   "lastOpenFiles": [
-    "attachments/ignore.jpeg",
     "书籍/伯克富《系统神学》/伯克富，系统神学导论 ，114-118。.md",
     "书籍/伯克富《系统神学》/伯克富，系统神学导论 ，200-211。.md",
+    "attachments/ignore.jpeg",
     "书籍/当好男人遇见试探/当好男人遇见试探.md",
     "书籍/霍志恒《完整版圣经神学新约和旧约》/完整版圣经神学新约和旧约-霍志恒.md",
     "书籍/当好男人遇见试探",
