@@ -6,7 +6,7 @@
       {
         "id": "4432f6a1b552de1f",
         "type": "tabs",
-        "dimension": 41.01899827288428,
+        "dimension": 39.89637305699482,
         "children": [
           {
             "id": "5b2b25cfd342ef7d",
@@ -27,7 +27,7 @@
       {
         "id": "a9173ab0f1a023f7",
         "type": "tabs",
-        "dimension": 58.98100172711571,
+        "dimension": 60.10362694300518,
         "children": [
           {
             "id": "e45ec1670825fbcc",
@@ -105,7 +105,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 351.73046875
+    "width": 351.73046875,
+    "collapsed": true
   },
   "right": {
     "id": "afafac36146932a5",
