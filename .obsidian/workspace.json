@@ -4,66 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "825686f78342636f",
+        "id": "513e2901562be933",
         "type": "tabs",
         "children": [
           {
-            "id": "b7841ceed6324458",
+            "id": "f3dd423ede2b1cfd",
             "type": "leaf",
             "state": {
               "type": "qiaomu-home",
               "state": {},
               "icon": "house",
               "title": "主页"
-            }
-          },
-          {
-            "id": "25810c8a3293e8d3",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "读书报告/读书报告格式.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "读书报告格式"
-            }
-          },
-          {
-            "id": "f5cd3e942a4b6515",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "作业/以弗所/加尔文，以弗所书注释 读书报告.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "加尔文，以弗所书注释 读书报告"
-            }
-          }
-        ],
-        "currentTab": 2
-      },
-      {
-        "id": "74f0bd4bfde82623",
-        "type": "tabs",
-        "children": [
-          {
-            "id": "80117ef97ffde739",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "作业/神学导论/论文写作分析.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "论文写作分析"
             }
           }
         ]
@@ -163,7 +114,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "作业/以弗所/加尔文，以弗所书注释 读书报告.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -206,7 +156,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "作业/以弗所/加尔文，以弗所书注释 读书报告.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -248,7 +197,7 @@
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -274,15 +223,17 @@
       "qiaomu-home:打开乔木Home": false
     }
   },
-  "active": "f5cd3e942a4b6515",
+  "active": "f3dd423ede2b1cfd",
   "lastOpenFiles": [
-    "作业/神学导论/论文写作分析.md",
-    "作业/神学导论/论文.md",
-    "作业/以弗所/史普罗，本乎恩，也因着信：以弗所书解经注释 读书报告.md",
-    "作业/以弗所/加尔文，以弗所书注释 读书报告.md",
-    "书籍/加尔文《以弗所书注释》/加尔文，以弗所书注释.md",
     "读书报告/读书报告格式.md",
+    "作业/神学导论/论文写作分析.md",
+    "作业/神学导论/阅读反思.md",
+    "作业/神学导论/论文.md",
     "作业/临时文件.md",
+    "Inbox.md",
+    "作业/以弗所/加尔文，以弗所书注释 读书报告.md",
+    "作业/以弗所/史普罗，本乎恩，也因着信：以弗所书解经注释 读书报告.md",
+    "书籍/加尔文《以弗所书注释》/加尔文，以弗所书注释.md",
     "书籍/史普罗《本乎恩，也因着信：以弗所书解经注释》/史普罗，本乎恩，也因着信：以弗所书解经注释.md",
     "书籍/约翰·斯托得《圣经信息系列：以弗所书—上帝的大家庭》/约翰·斯托得《圣经信息系列：以弗所书—上帝的大家庭》.md",
     "作业/以弗所",
@@ -296,7 +247,6 @@
     "书籍/丁道尔新约圣经注释：以弗所书",
     "临时文件/分析一下27年第一学期学习计划.md",
     "临时文件",
-    "作业/神学导论/阅读反思.md",
     "书籍/伯克富《系统神学》/伯克富，系统神学导论 ，61-69。.md",
     "学习/写作规范/写作规范.md",
     "学习/写作规范",
@@ -308,7 +258,6 @@
     "书籍/伯克富《系统神学》/伯克富，系统神学导论 ，114-118。.md",
     "书籍/伯克富《系统神学》/伯克富，系统神学导论 ，200-211。.md",
     "学习/希伯来语/第一课.md",
-    "书籍/比尔·佩金斯《当好男人遇见试探》/比尔·佩金斯，当好男人遇见试探.md",
     "作业/神学导论",
     "作业",
     "attachments/ignore.jpeg",

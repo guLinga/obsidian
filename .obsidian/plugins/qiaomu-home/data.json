@@ -189,6 +189,20 @@
             "latitude": 40.22303,
             "longitude": 116.24584
           }
+        },
+        "activity-heatmap": {
+          "visible": false,
+          "limit": 3
+        },
+        "world-clock": {
+          "visible": true,
+          "limit": 3,
+          "zones": [
+            {
+              "label": "北京",
+              "zone": "Asia/Shanghai"
+            }
+          ]
         }
       },
       "moduleOrder": [
@@ -199,6 +213,8 @@
         "shortcut:home-shortcuts",
         "inbox-preview",
         "shortcut:0c8cb247-73a3-4f0c-b655-c0f70c8af0f9",
+        "activity-heatmap",
+        "world-clock",
         "weather"
       ],
       "defaultVisible": false,
@@ -218,11 +234,11 @@
           "limit": 3
         },
         "due-today": {
-          "visible": true,
+          "visible": false,
           "limit": 3
         },
         "overdue": {
-          "visible": true,
+          "visible": false,
           "limit": 3
         },
         "day-progress": {
@@ -267,11 +283,19 @@
           "limit": 3
         },
         "tag-cloud": {
-          "visible": true,
+          "visible": false,
           "limit": 3
         },
         "orphan-notes": {
-          "visible": true,
+          "visible": false,
+          "limit": 3
+        },
+        "daily-timeline": {
+          "visible": false,
+          "limit": 3
+        },
+        "inbox-preview": {
+          "visible": false,
           "limit": 3
         }
       },
@@ -281,7 +305,9 @@
         "weekly-review",
         "activity-heatmap",
         "tag-cloud",
-        "orphan-notes"
+        "orphan-notes",
+        "daily-timeline",
+        "inbox-preview"
       ],
       "defaultVisible": false,
       "showRecommendations": false
@@ -323,7 +349,7 @@
   "reviewExcludeDaily": true,
   "focusSound": true,
   "ambient": {
-    "kind": "brown",
+    "kind": "pink",
     "volume": 0.4
   },
   "countdown": {
