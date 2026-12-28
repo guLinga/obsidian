@@ -4,5 +4,8 @@
   "showRibbon": true,
   "accentColor": "",
   "cssTheme": "",
-  "translucency": false
+  "translucency": false,
+  "enabledCssSnippets": [
+    "qiaomu-home-transparent"
+  ]
 }

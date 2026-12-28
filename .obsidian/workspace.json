@@ -8,7 +8,7 @@
         "type": "tabs",
         "children": [
           {
-            "id": "f3dd423ede2b1cfd",
+            "id": "9e74272f921493fa",
             "type": "leaf",
             "state": {
               "type": "qiaomu-home",
@@ -51,7 +51,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "tag:#MeToo",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -79,7 +79,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 256.01171875
+    "width": 256.01171875,
+    "collapsed": true
   },
   "right": {
     "id": "afafac36146932a5",
@@ -201,7 +202,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 268.4765625
+    "width": 268.4765625,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -223,8 +225,13 @@
       "qiaomu-home:打开乔木Home": false
     }
   },
-  "active": "f3dd423ede2b1cfd",
+  "active": "9e74272f921493fa",
   "lastOpenFiles": [
+    "attachments/bg2.jpg",
+    "attachments/bg3.jpg",
+    "attachments/bg2.JPG",
+    "attachments/IMG_3843.JPG",
+    "attachments/IMG_3845.JPG",
     "读书报告/读书报告格式.md",
     "作业/神学导论/论文写作分析.md",
     "作业/神学导论/阅读反思.md",
@@ -257,7 +264,6 @@
     "书籍/伯克富《系统神学》/伯克富 系统神学 下册.md",
     "书籍/伯克富《系统神学》/伯克富，系统神学导论 ，114-118。.md",
     "书籍/伯克富《系统神学》/伯克富，系统神学导论 ，200-211。.md",
-    "学习/希伯来语/第一课.md",
     "作业/神学导论",
     "作业",
     "attachments/ignore.jpeg",
@@ -266,10 +272,6 @@
     "学习/玻璃",
     "attachments/Pasted image 20261122174026.png",
     "attachments/Pasted image 20261022224528.png",
-    "attachments/Pasted image 20261021224513.png",
-    "attachments/Pasted image 20261020222936.png",
-    "attachments/Pasted image 20261020222915.png",
-    "attachments/Pasted image 20261020220349.png",
-    "attachments/Pasted image 20261020213515.png"
+    "attachments/Pasted image 20261021224513.png"
   ]
 }

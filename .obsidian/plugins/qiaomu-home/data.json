@@ -3,14 +3,14 @@
   "openOnStartup": true,
   "replaceNewTab": true,
   "headline": "custom",
-  "customHeadline": "ignore",
+  "customHeadline": "忽略不计",
   "wallpaper": {
     "source": "local",
     "rotation": "daily",
-    "dim": 0.35,
+    "dim": 0.25,
     "unsplashSecret": "",
     "query": "nature landscape",
-    "localPath": "attachments/ignore.jpeg",
+    "localPath": "attachments/bg2.jpg",
     "localMode": "file",
     "localFolder": "",
     "localRecursive": false,
@@ -41,7 +41,7 @@
   "homePageId": "home",
   "homeShortcutsSeeded": true,
   "shortcutFavicons": true,
-  "activePageId": "home",
+  "activePageId": "knowledge",
   "pages": [
     {
       "id": "home",
@@ -181,28 +181,28 @@
           "limit": 3
         },
         "weather": {
-          "visible": true,
-          "limit": 3,
-          "countryCode": "CN",
           "location": {
             "name": "昌平区",
             "latitude": 40.22303,
             "longitude": 116.24584
-          }
+          },
+          "countryCode": "CN",
+          "visible": true,
+          "limit": 3
         },
         "activity-heatmap": {
           "visible": false,
           "limit": 3
         },
         "world-clock": {
-          "visible": true,
-          "limit": 3,
           "zones": [
             {
               "label": "北京",
               "zone": "Asia/Shanghai"
             }
-          ]
+          ],
+          "visible": true,
+          "limit": 3
         }
       },
       "moduleOrder": [

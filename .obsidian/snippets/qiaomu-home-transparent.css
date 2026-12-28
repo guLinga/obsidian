@@ -1,0 +1,37 @@
+/* 乔木 Home：让卡片和工具条更透明，少挡住壁纸 */
+
+.qh-root.qh-has-photo {
+  --qh-surface: rgba(16, 16, 20, 0.16);
+  --qh-field: rgba(20, 20, 24, 0.2);
+  --qh-hover: rgba(255, 255, 255, 0.08);
+  --qh-border: rgba(255, 255, 255, 0.16);
+  --qh-popover: rgba(22, 22, 26, 0.78);
+  --qh-blur: blur(8px) saturate(1.12);
+}
+
+.qh-root.qh-has-photo .qh-card,
+.qh-root.qh-has-photo .qh-layout-action,
+.qh-root.qh-has-photo .qh-shortcut-link {
+  background: var(--qh-surface);
+  backdrop-filter: var(--qh-blur);
+}
+
+.qh-root.qh-has-photo .qh-search,
+.qh-root.qh-has-photo .qh-pill-button,
+.qh-root.qh-has-photo .qh-layout-button,
+.qh-root.qh-has-photo .qh-page-tab[aria-selected="true"] {
+  background: var(--qh-field);
+  backdrop-filter: var(--qh-blur);
+}
+
+.qh-root.qh-has-photo .qh-library-preview {
+  background: rgba(16, 16, 20, 0.18);
+}
+
+.qh-root.qh-has-photo .qh-time,
+.qh-root.qh-has-photo .qh-brand,
+.qh-root.qh-has-photo .qh-sub,
+.qh-root.qh-has-photo .qh-card-title,
+.qh-root.qh-has-photo .qh-shortcut-name {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}

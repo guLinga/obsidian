@@ -1,0 +1,9 @@
+.qh-root.qh-content-collapsed .qh-pages,
+.qh-root.qh-content-collapsed .qh-grid {
+  display: none !important;
+}
+
+.qh-root .qh-content-toggle[aria-pressed="true"] {
+  color: var(--qh-text);
+  border-color: var(--qh-focus);
+}

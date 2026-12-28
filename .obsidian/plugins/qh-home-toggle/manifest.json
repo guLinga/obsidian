@@ -1,0 +1,9 @@
+{
+  "id": "qh-home-toggle",
+  "name": "乔木 Home 内容开关",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "在乔木 Home 右上角切换标题和搜索框以外的主页内容。",
+  "author": "local",
+  "isDesktopOnly": false
+}
