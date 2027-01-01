@@ -41,7 +41,7 @@
   "homePageId": "home",
   "homeShortcutsSeeded": true,
   "shortcutFavicons": true,
-  "activePageId": "knowledge",
+  "activePageId": "home",
   "pages": [
     {
       "id": "home",

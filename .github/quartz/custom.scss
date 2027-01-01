@@ -2,6 +2,20 @@
 
 :root {
   --left-sidebar-width: #{$sidePanelWidth};
+  --reading-width: 42rem;
+  --reading-size: 17px;
+  --reading-line: 1.9;
+  --site-bg: var(--background-primary, var(--light));
+  --site-bg-soft: var(--background-secondary, var(--lightgray));
+  --site-text: var(--text-normal, var(--darkgray));
+  --site-muted: var(--text-muted, var(--gray));
+  --site-ink: var(--text-normal, var(--dark));
+  --site-accent: var(--text-accent, var(--secondary));
+  --site-border: var(--background-modifier-border, var(--lightgray));
+  --site-rule: color-mix(in srgb, var(--site-border) 88%, transparent);
+  --site-soft: color-mix(in srgb, var(--site-bg-soft) 72%, var(--site-bg));
+  --site-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --site-serif: "Noto Serif SC", "Songti SC", "STSong", serif;
 }
 
 // —— 左侧栏可拖动宽度（桌面/平板）——
@@ -17,12 +31,14 @@
   }
 }
 
-.page > #quartz-body > .sidebar.left {
-  position: sticky;
-  overflow-x: hidden;
-  min-width: 0;
-  padding-left: 1rem;
-  padding-right: 0.75rem;
+@media all and (min-width: 801px) {
+  .page > #quartz-body > .sidebar.left {
+    position: sticky;
+    overflow-x: hidden;
+    min-width: 0;
+    padding-left: 1rem;
+    padding-right: 0.75rem;
+  }
 }
 
 .sidebar-resize-handle {
@@ -40,7 +56,7 @@
 .sidebar-resize-handle:hover,
 .sidebar-resize-handle:focus-visible,
 .sidebar-resize-handle.is-dragging {
-  background: color-mix(in srgb, var(--secondary) 35%, transparent);
+  background: color-mix(in srgb, var(--site-accent) 35%, transparent);
 }
 
 html.is-resizing-sidebar {
@@ -59,262 +75,110 @@ html.is-resizing-sidebar * {
   }
 }
 
-// —— 左侧目录标题单行 + 省略号 ——
-.explorer-content {
-  overflow-x: hidden;
-  min-width: 0;
-}
-
-.explorer-content ul,
-.explorer-content li {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.explorer-content li > a.nav-file-title {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-.explorer-content .nav-file-title-content {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.explorer-content .folder-container {
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-.explorer-content .folder-container > div {
-  min-width: 0;
-  flex: 1 1 auto;
-  overflow: hidden;
-}
-
-.explorer-content .folder-button {
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
-  display: block;
-}
-
-.explorer-content .folder-title {
-  display: block;
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-// read: true → 左侧 explorer 灰字 + 绿色勾选（对齐 Obsidian explorer-property-attributes）
-.explorer-content .nav-file-title.epa-done .nav-file-title-content {
-  color: var(--gray);
-}
-
-.explorer-content .nav-file-title.epa-done .nav-file-title-content::before {
-  content: "✓ ";
-  color: #27ae60;
-  font-weight: 700;
-}
-
-.explorer-content .nav-file-title.epa-done {
-  opacity: 1;
-}
-
-/* =========================================
-   Minimal Reading — Quartz 5
-   左侧目录减重 + 中文正文阅读优化
-   ========================================= */
-
-:root {
-  --reading-width: 740px;
-  --reading-size: 17px;
-  --reading-line: 1.95;
-  --minimal-border: #e8e7e2;
-}
-
+// —— 全局底色与字体 ——
 body {
-  font-family:
-    "Noto Sans SC",
-    "PingFang SC",
-    "Microsoft YaHei",
-    "Source Sans Pro",
-    sans-serif;
+  background: var(--site-bg);
+  color: var(--site-text);
+  font-family: var(--site-sans);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* 正文宽度 */
-#quartz-body .center {
-  min-width: 0;
-}
-
-#quartz-body .center article {
-  width: 100%;
-  max-width: var(--reading-width);
-  margin-inline: auto;
-  box-sizing: border-box;
-}
-
-/* 正文排版 */
-article {
-  font-size: var(--reading-size);
-  font-weight: 400;
-  line-height: var(--reading-line);
-  letter-spacing: 0.015em;
-  text-align: left;
-  word-break: normal;
-  overflow-wrap: break-word;
-  font-kerning: normal;
-  font-variant-east-asian: proportional-width;
-  text-autospace: normal;
-}
-
-article p {
-  margin-block: 0 1.25em;
-}
-
-/* 标题：避免过粗 */
-article h1,
-article h2,
-article h3,
-article h4,
-article h5,
-article h6 {
-  font-family:
-    "Noto Sans SC",
-    "PingFang SC",
-    "Microsoft YaHei",
-    "Source Sans Pro",
-    sans-serif;
-  color: var(--dark);
-  letter-spacing: 0;
-  line-height: 1.55;
-}
-
-article h1 {
-  font-size: 1.9rem;
+.page-title {
+  margin: 0.1rem 0 0.35rem;
+  font-family: var(--site-serif);
+  font-size: 1.45rem;
   font-weight: 600;
-  line-height: 1.4;
-  margin: 0.45em 0 1.1em;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
 }
 
-article h2 {
-  font-size: 1.4rem;
-  font-weight: 600;
-  margin: 2.5em 0 0.9em;
-  padding-bottom: 0.45em;
-  border-bottom: 1px solid var(--minimal-border);
-}
-
-article h3 {
-  font-size: 1.16rem;
-  font-weight: 600;
-  margin: 1.9em 0 0.7em;
-}
-
-article h4,
-article h5,
-article h6 {
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 1.6em 0 0.6em;
-}
-
-/* 链接 */
-article a {
-  color: var(--secondary);
+.page-title a {
+  color: var(--site-ink);
   text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--secondary) 28%, transparent);
-  transition: border-color 0.2s ease;
 }
 
-article a:hover {
-  border-bottom-color: var(--secondary);
+.page-title a:hover {
+  color: var(--site-accent);
 }
 
-/* 引用 */
-article blockquote {
-  margin: 1.5em 0;
-  padding: 0.75em 1.1em;
-  border-left: 3px solid var(--tertiary);
-  border-radius: 0 5px 5px 0;
-  background: var(--highlight);
+// —— 搜索与工具按钮 ——
+.search {
+  width: 100% !important;
+  max-width: none !important;
 }
 
-/* 列表 */
-article ul,
-article ol {
-  padding-left: 1.5em;
-}
-
-article li {
-  padding-left: 0.15em;
-  margin-bottom: 0.4em;
-}
-
-/* 图片 */
-article img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 5px;
-}
-
-article figure {
-  margin: 1.8em 0;
-}
-
-article figcaption {
-  margin-top: 0.55em;
-  color: var(--gray);
-  font-size: 0.85em;
-  text-align: center;
-}
-
-/* 代码 */
-article pre {
-  padding: 1.1em;
-  border: 1px solid var(--lightgray);
-  border-radius: 7px;
-  font-size: 0.86em;
-  line-height: 1.7;
-  overflow-x: auto;
-}
-
-article code {
-  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-}
-
-/* 表格 */
-article table {
+.search .search-button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   width: 100%;
-  border-collapse: collapse;
-  font-size: 0.93em;
+  min-height: 38px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--site-border);
+  border-radius: 10px;
+  background: var(--site-soft);
+  color: var(--site-muted);
+  box-shadow: none;
 }
 
-article th,
-article td {
-  padding: 0.65em 0.85em;
-  border-bottom: 1px solid var(--lightgray);
+.search .search-button:hover,
+.search .search-button:focus-visible {
+  border-color: color-mix(in srgb, var(--site-accent) 45%, var(--site-border));
+  background: var(--site-bg);
+  color: var(--site-text);
 }
 
-article th {
-  font-weight: 600;
-  text-align: left;
+.search .search-button p {
+  margin: 0;
+  color: inherit;
+  font-size: 0.9rem;
 }
 
-/* Explorer：目录字体改为常规字重 */
-#explorer,
+.search .search-button svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+}
+
+.darkmode,
+.readermode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0;
+  border: 1px solid var(--site-border);
+  border-radius: 10px;
+  background: var(--site-soft);
+  color: var(--site-text);
+}
+
+.darkmode:hover,
+.readermode:hover,
+.darkmode:focus-visible,
+.readermode:focus-visible {
+  border-color: color-mix(in srgb, var(--site-accent) 45%, var(--site-border));
+  background: var(--site-bg);
+  color: var(--site-accent);
+}
+
+.darkmode svg,
+.readermode svg {
+  width: 18px;
+  height: 18px;
+}
+
+// —— 左侧目录 ——
+.explorer {
+  margin-top: 0.35rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--site-rule);
+}
+
 .explorer,
 .explorer-content {
   font-size: 0.875rem;
@@ -322,34 +186,24 @@ article th {
   line-height: 1.65;
 }
 
-#explorer a,
-.explorer a,
-.explorer-content a,
-.explorer-content .folder-title,
-.explorer-content .nav-file-title-content {
-  font-weight: 400 !important;
-  letter-spacing: 0;
-  text-decoration: none;
+.explorer .explorer-toggle h2,
+.explorer-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--site-muted);
 }
 
-.explorer-content .folder-title {
-  font-weight: 500 !important;
-}
-
-.explorer-content a[aria-current="page"],
-.explorer-content a.active {
-  font-weight: 500 !important;
-  color: var(--secondary);
-}
-
-/* 文件名单行省略 */
 .explorer-content {
-  min-width: 0;
   overflow-x: hidden;
+  min-width: 0;
 }
 
 .explorer-content ul,
-.explorer-content li {
+.explorer-content li,
+.explorer-content .folder-container,
+.explorer-content .folder-container > div,
+.explorer-content .folder-button {
   min-width: 0;
   max-width: 100%;
 }
@@ -362,843 +216,205 @@ article th {
   overflow: hidden;
 }
 
-.explorer-content .nav-file-title-content {
+.explorer-content .nav-file-title-content,
+.explorer-content .folder-title {
+  display: block;
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.explorer-content .folder-container {
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
-  margin-block: 0.12em;
-}
-
-.explorer-content .folder-container > div {
-  min-width: 0;
-  flex: 1 1 auto;
-  overflow: hidden;
-}
-
-.explorer-content .folder-button {
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-/* 右侧栏 */
-#quartz-body .sidebar.right {
-  font-size: 0.875rem;
   font-weight: 400;
 }
 
-#quartz-body .sidebar.right h3 {
-  font-size: 0.85rem;
+.explorer-content .folder-title {
   font-weight: 500;
 }
 
-/* 响应式 */
-@media (max-width: 1200px) {
-  :root {
-    --reading-width: 100%;
-  }
+.explorer-content a,
+.explorer-content .folder-title,
+.explorer-content .nav-file-title-content {
+  color: var(--site-text);
+  text-decoration: none;
+}
 
-  #quartz-body .center article {
-    padding-inline: 1.1rem;
+.explorer-content a[aria-current="page"],
+.explorer-content a.active,
+.explorer-content a.is-active {
+  color: var(--site-accent);
+  font-weight: 500;
+}
+
+.explorer-content .nav-file-title.epa-done .nav-file-title-content {
+  color: var(--site-muted);
+}
+
+.explorer-content .nav-file-title.epa-done .nav-file-title-content::before {
+  content: "✓ ";
+  color: var(--site-accent);
+  font-weight: 700;
+}
+
+// —— 文章标题与元信息（Quartz 5 在 page-header）——
+// Quartz 5 把标题和正文都包在 .center 里，默认样式却仍把 grid-area
+// 写在内部的 .page-header / article 上。.center 自己没有落入中间栏，
+// 短内容就会按文字宽度收缩，看起来像贴在一侧。
+.page > #quartz-body > .center {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  justify-self: stretch;
+}
+
+@media all and (max-width: 800px) {
+  .page > #quartz-body > .center {
+    grid-column: 1;
+    grid-row: 2 / 4;
   }
 }
 
-@media (max-width: 800px) {
-  :root {
-    --reading-size: 16px;
-    --reading-line: 1.9;
-  }
-
-  article h1 {
-    font-size: 1.65rem;
-  }
-
-  article h2 {
-    font-size: 1.3rem;
-    margin-top: 2em;
-  }
-
-  article pre {
-    font-size: 0.82em;
+@media all and (min-width: 801px) and (max-width: 1199px) {
+  .page > #quartz-body > .center {
+    grid-column: 2;
+    grid-row: 1 / 3;
   }
 }
 
-.search {
-  max-width: none !important;
-  width: 100% !important;
+@media all and (min-width: 1200px) {
+  .page > #quartz-body > .center {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
 }
 
-/* =========================================
-   Minimal Reading v2
-   正文细节 + 左上角站点头部
-   ========================================= */
-
-/* ---------- A. 正文阅读节奏 ---------- */
-
-:root {
-  --reading-width: 710px;
-  --reading-size: 17px;
-  --reading-line: 1.92;
-  --article-muted: color-mix(in srgb, var(--darkgray) 72%, transparent);
-  --article-soft-bg: color-mix(in srgb, var(--lightgray) 45%, transparent);
+#quartz-body .page-header,
+#quartz-body .center article,
+#quartz-body .center > hr,
+#quartz-body .page-footer {
+  width: 100%;
+  max-width: var(--reading-width);
+  margin-inline: auto;
+  box-sizing: border-box;
 }
 
-/* 标题不要挤在正文段落里 */
-article h1 {
-  font-size: clamp(1.8rem, 3vw, 2.05rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.42;
-  margin-top: 0.35em;
-  margin-bottom: 1.25em;
+h1.article-title {
+  margin: 0.15em 0 0.45em;
+  color: var(--site-ink);
+  font-family: var(--site-serif);
+  font-size: clamp(1.85rem, 3.4vw, 2.35rem);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.content-meta {
+  margin: 0 0 1.4rem;
+  color: var(--site-muted);
+  font-size: 0.86rem;
+}
+
+.breadcrumb-container,
+.breadcrumb-container a {
+  color: var(--site-muted);
+  font-size: 0.84rem;
+}
+
+// —— 正文阅读 ——
+article {
+  color: var(--site-text);
+  font-size: var(--reading-size);
+  line-height: var(--reading-line);
+  letter-spacing: 0.012em;
+}
+
+article p {
+  margin: 0 0 1.3em;
+}
+
+article h1,
+article h2,
+article h3,
+article h4,
+article h5,
+article h6 {
+  color: var(--site-ink);
+  font-family: var(--site-serif);
+  font-weight: 650;
+  line-height: 1.5;
 }
 
 article h2 {
-  position: relative;
+  margin: 2.4em 0 0.9em;
   font-size: 1.38rem;
-  font-weight: 600;
-  line-height: 1.55;
-  margin-top: 2.8em;
-  margin-bottom: 1.05em;
-  padding-bottom: 0.55em;
-  border-bottom: 1px solid var(--minimal-border);
 }
 
 article h3 {
-  font-size: 1.12rem;
-  font-weight: 600;
-  margin-top: 2em;
-  margin-bottom: 0.75em;
+  margin: 1.9em 0 0.7em;
+  font-size: 1.14rem;
 }
 
-/* 正文段落的节奏 */
-article p {
-  margin-top: 0;
-  margin-bottom: 1.35em;
-  line-height: var(--reading-line);
+article a {
+  color: var(--site-accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--site-accent) 28%, transparent);
 }
 
-article strong,
-article b {
-  font-weight: 600;
+article a:hover {
+  border-bottom-color: var(--site-accent);
 }
 
-/* 行内代码：与代码块区分 */
-article :not(pre) > code {
-  padding: 0.12em 0.38em;
-  border: 1px solid var(--lightgray);
-  border-radius: 4px;
-  background: var(--article-soft-bg);
-  font-size: 0.88em;
-  overflow-wrap: anywhere;
-}
-
-/* 引用块更轻 */
 article blockquote {
-  padding: 0.9em 1.15em;
-  border-left-width: 2px;
-  background: var(--article-soft-bg);
-  color: var(--article-muted);
+  margin: 1.6em 0;
+  padding: 0.85em 1.1em;
+  border: 0;
+  border-left: 2px solid var(--site-accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--site-soft);
+  color: var(--site-text);
 }
 
-article blockquote p:last-child {
-  margin-bottom: 0;
+article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
 }
 
-/* 列表间距与正文保持一致 */
-article li {
-  line-height: 1.85;
-  margin-bottom: 0.5em;
-}
-
-article li > p {
-  margin-bottom: 0.55em;
-}
-
-/* 分割线 */
 article hr {
   border: 0;
-  border-top: 1px solid var(--minimal-border);
-  margin: 2.8em 0;
+  border-top: 1px solid var(--site-rule);
+  margin: 2.6em 0;
 }
-
-/* 表格弱化边框 */
-article table {
-  border: 0;
-  line-height: 1.7;
-}
-
-article thead {
-  border-bottom: 1px solid var(--gray);
-}
-
-article th {
-  background: var(--article-soft-bg);
-  font-weight: 600;
-}
-
-article tr:last-child td {
-  border-bottom: 0;
-}
-
-/* ---------- B. 左上角站点名称 ---------- */
-
-/* Quartz PageTitle 常用类名 */
-.page-title {
-  // margin: 0.15rem 0 1.1rem;
-  font-size: 1.55rem;
-  line-height: 1.35;
-  font-weight: 600;
-  letter-spacing: 0.015em;
-}
-
-.page-title a {
-  color: var(--secondary);
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-
-.page-title a:hover {
-  opacity: 0.78;
-}
-
-/* 左侧栏头部保持紧凑 */
-.page > #quartz-body > .sidebar.left {
-  padding-top: 1.15rem;
-}
-
-/* ---------- C. 搜索框 ---------- */
-
-#search-container {
-  margin-block: 0.7rem 0.9rem;
-}
-
-#search-container input,
-#search-container .search-bar,
-#search-container > input {
-  border: 1px solid var(--lightgray);
-  border-radius: 7px;
-  background: var(--article-soft-bg);
-  box-shadow: none;
-  font-size: 0.9rem;
-  min-height: 38px;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-#search-container input:focus,
-#search-container .search-bar:focus-within {
-  outline: none;
-  border-color: var(--tertiary);
-  background: var(--light);
-}
-
-/* ---------- D. 左上角工具按钮 ---------- */
-
-#darkmode,
-#readermode,
-#search-button {
-  border-radius: 7px;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-#darkmode:hover,
-#readermode:hover,
-#search-button:hover {
-  background: var(--article-soft-bg);
-}
-
-/* ---------- E. Explorer 标题与分隔 ---------- */
-
-#explorer {
-  margin-top: 0.8rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--minimal-border);
-}
-
-#explorer h2,
-#explorer h3,
-#explorer .explorer-title {
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-/* ---------- F. 右侧目录 ---------- */
 
 #quartz-body .sidebar.right {
   font-size: 0.86rem;
   line-height: 1.7;
 }
 
-#quartz-body .sidebar.right a {
-  text-decoration: none;
-}
-
-#quartz-body .sidebar.right a:hover {
-  color: var(--secondary);
-}
-
-/* ---------- G. 移动端 ---------- */
-
-@media (max-width: 800px) {
-  :root {
-    --reading-width: 100%;
-    --reading-size: 16px;
-    --reading-line: 1.88;
-  }
-
-  .page-title {
-    font-size: 1.35rem;
-  }
-
-  article h1 {
-    font-size: 1.65rem;
-  }
-
-  article h2 {
-    font-size: 1.25rem;
-    margin-top: 2.2em;
-  }
-}
-
-/* =========================================
-   Minimal Header Polish
-   搜索框与阅读模式（书本）按钮
-   ========================================= */
-
-/* 搜索区域：更宽松、轻盈、有层次 */
-#search-container {
-  position: relative;
-  margin: 1rem 0 1.15rem;
-}
-
-#search-container .search-bar,
-#search-container input,
-#search-container > div {
-  box-sizing: border-box;
-}
-
-#search-container .search-bar {
-  min-height: 44px;
-  padding: 0 0.85rem;
-  border: 1px solid color-mix(in srgb, var(--gray) 24%, transparent);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--lightgray) 38%, var(--light));
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--dark) 3%, transparent);
-  transition:
-    border-color 180ms ease,
-    background 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease;
-}
-
-#search-container .search-bar:hover {
-  border-color: color-mix(in srgb, var(--secondary) 38%, var(--gray));
-  background: var(--light);
-}
-
-#search-container .search-bar:focus-within {
-  border-color: color-mix(in srgb, var(--secondary) 65%, var(--gray));
-  background: var(--light);
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--secondary) 11%, transparent),
-    0 2px 8px color-mix(in srgb, var(--dark) 5%, transparent);
-}
-
-#search-container input {
-  min-height: 42px;
-  padding: 0.55rem 0.2rem;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  box-shadow: none;
-  font-size: 0.9rem;
-  letter-spacing: 0.01em;
-}
-
-#search-container input::placeholder {
-  color: var(--gray);
-  opacity: 0.78;
-}
-
-/* 搜索图标：统一线条、颜色和尺寸 */
-#search-container svg {
-  width: 19px;
-  height: 19px;
-  stroke-width: 1.7;
-  color: var(--gray);
-  flex-shrink: 0;
-}
-
-/* 顶部功能按钮：统一为精致的柔和方圆角 */
-#darkmode,
-#readermode {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
-  padding: 0;
-  border: 1px solid color-mix(in srgb, var(--gray) 20%, transparent);
-  border-radius: 11px;
-  background: color-mix(in srgb, var(--lightgray) 35%, var(--light));
-  color: var(--darkgray);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--dark) 3%, transparent);
-  transition:
-    color 180ms ease,
-    border-color 180ms ease,
-    background 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease;
-}
-
-#darkmode:hover,
-#readermode:hover {
-  color: var(--secondary);
-  border-color: color-mix(in srgb, var(--secondary) 35%, var(--gray));
-  background: var(--light);
-  box-shadow: 0 3px 10px color-mix(in srgb, var(--dark) 7%, transparent);
-  transform: translateY(-1px);
-}
-
-#darkmode:active,
-#readermode:active {
-  transform: translateY(0);
-  box-shadow: none;
-}
-
-/* 书本图标：稍大一些，线条更轻、更有质感 */
-#readermode svg {
-  width: 21px;
-  height: 21px;
-  stroke-width: 1.65;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* 太阳/月亮图标与书本保持一致 */
-#darkmode svg {
-  width: 20px;
-  height: 20px;
-  stroke-width: 1.65;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* 键盘焦点状态 */
-#darkmode:focus-visible,
-#readermode:focus-visible,
-#search-container input:focus-visible {
-  outline: 2px solid var(--secondary);
-  outline-offset: 3px;
-}
-
-/* 暗色模式下仍保持轻盈边界 */
-[saved-theme="dark"] #search-container .search-bar,
-[saved-theme="dark"] #darkmode,
-[saved-theme="dark"] #readermode {
-  border-color: color-mix(in srgb, var(--gray) 28%, transparent);
-  background: color-mix(in srgb, var(--lightgray) 55%, var(--light));
-  box-shadow: none;
-}
-
-[saved-theme="dark"] #search-container .search-bar:hover,
-[saved-theme="dark"] #darkmode:hover,
-[saved-theme="dark"] #readermode:hover {
-  border-color: color-mix(in srgb, var(--secondary) 55%, var(--gray));
-  background: var(--light);
-}
-
-/* 减少动态效果偏好 */
-@media (prefers-reduced-motion: reduce) {
-  #search-container .search-bar,
-  #darkmode,
-  #readermode {
-    transition: none;
-  }
-}
-
-/* =========================================
-   Editorial Magazine v4
-   在 v3 基础上：更克制的杂志式正文节奏
-   保留原有侧栏、搜索框与顶部按钮
-   ========================================= */
-
-:root {
-  --reading-width: 700px;
-  --reading-size: 17px;
-  --reading-line: 1.92;
-  --editorial-rule: color-mix(in srgb, var(--gray) 23%, transparent);
-  --editorial-soft: color-mix(in srgb, var(--lightgray) 48%, var(--light));
-  --editorial-ink: var(--dark);
-  --editorial-muted: color-mix(in srgb, var(--darkgray) 76%, transparent);
-}
-
-/* 正文区域：收窄版心，增加页面呼吸感 */
-#quartz-body .center {
-  min-width: 0;
-  padding-top: clamp(1.25rem, 3.5vw, 3rem);
-}
-
-#quartz-body .center article {
-  width: 100%;
-  max-width: var(--reading-width);
-  margin-inline: auto;
-  padding-inline: 1.25rem;
-}
-
-article {
-  color: var(--editorial-ink);
-  font-size: var(--reading-size);
-  line-height: var(--reading-line);
-  letter-spacing: 0.012em;
-  text-align: left;
-  word-break: normal;
-  overflow-wrap: break-word;
-  font-kerning: normal;
-  font-variant-east-asian: proportional-width;
-}
-
-/* 标题：更像文章标题，而非普通笔记标题 */
-article h1 {
-  max-width: 18em;
-  margin: 0.15em 0 1.45em;
-  padding: 0 0 0.72em;
-  border-bottom: 1px solid var(--editorial-rule);
-  color: var(--editorial-ink);
-  font-size: clamp(2rem, 4.2vw, 2.65rem);
-  font-weight: 600;
-  line-height: 1.32;
-  letter-spacing: -0.045em;
-  text-wrap: pretty;
-}
-
-article h2 {
-  margin: 3.15em 0 1.05em;
-  padding: 0;
-  border: 0;
-  color: var(--editorial-ink);
-  font-size: clamp(1.35rem, 2.5vw, 1.55rem);
-  font-weight: 600;
-  line-height: 1.48;
-  letter-spacing: -0.025em;
-  text-wrap: pretty;
-}
-
-article h2::before {
-  content: "";
-  display: block;
-  width: 2rem;
-  height: 2px;
-  margin-bottom: 0.85em;
-  background: var(--secondary);
-  opacity: 0.72;
-}
-
-article h3 {
-  margin: 2.25em 0 0.75em;
-  color: var(--editorial-ink);
-  font-size: 1.13rem;
-  font-weight: 600;
-  line-height: 1.55;
-  letter-spacing: -0.015em;
-}
-
-article h4,
-article h5,
-article h6 {
-  margin: 1.8em 0 0.65em;
-  color: var(--editorial-ink);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.55;
-}
-
-/* 段落：清晰的段间距，不做首行缩进 */
-article p {
-  margin: 0 0 1.45em;
-  line-height: var(--reading-line);
-  text-wrap: pretty;
-}
-
-article strong,
-article b {
-  color: var(--editorial-ink);
-  font-weight: 650;
-}
-
-article em {
-  text-emphasis-color: var(--secondary);
-}
-
-/* 链接：保留绿色语义色，底线更细 */
-article a {
-  color: var(--secondary);
-  text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--secondary) 32%, transparent);
-  transition: border-color 160ms ease, color 160ms ease;
-}
-
-article a:hover {
-  border-bottom-color: var(--secondary);
-}
-
-/* 引用：做成轻量的编辑注释块 */
-article blockquote {
-  margin: 2em 0;
-  padding: 1.05em 1.3em;
-  border: 0;
-  border-left: 2px solid var(--secondary);
-  border-radius: 0 6px 6px 0;
-  background: var(--editorial-soft);
-  color: var(--editorial-muted);
-  font-size: 0.96em;
-}
-
-article blockquote p:last-child {
-  margin-bottom: 0;
-}
-
-/* 列表：缩进与行距更松 */
-article ul,
-article ol {
-  margin: 0.35em 0 1.6em;
-  padding-left: 1.55em;
-}
-
-article li {
-  margin: 0 0 0.58em;
-  padding-left: 0.18em;
-  line-height: 1.88;
-}
-
-article li::marker {
-  color: var(--secondary);
-}
-
-article li > p {
-  margin-bottom: 0.55em;
-}
-
-/* 图片：图文之间留白，图注更像出版物 */
-article figure {
-  margin: 2.5em 0;
-}
-
-article img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin-inline: auto;
-  border-radius: 4px;
-}
-
-article p > img {
-  margin-block: 2.2em;
-}
-
-article figcaption {
-  max-width: 90%;
-  margin: 0.8em auto 0;
-  color: var(--editorial-muted);
-  font-size: 0.8em;
-  line-height: 1.65;
-  letter-spacing: 0.025em;
-  text-align: center;
-}
-
-/* 分隔线：低对比度，避免打断阅读 */
-article hr {
-  width: 100%;
-  height: 1px;
-  margin: 3em 0;
-  border: 0;
-  background: var(--editorial-rule);
-}
-
-/* 代码：与正文形成清楚但不突兀的层次 */
-article pre {
-  margin: 1.8em 0 2em;
-  padding: 1.15em 1.25em;
-  border: 1px solid var(--editorial-rule);
-  border-radius: 7px;
-  font-size: 0.84em;
-  line-height: 1.75;
-  overflow-x: auto;
-}
-
-article :not(pre) > code {
-  padding: 0.12em 0.38em;
-  border: 1px solid var(--editorial-rule);
-  border-radius: 4px;
-  background: var(--editorial-soft);
-  font-size: 0.86em;
-  overflow-wrap: anywhere;
-}
-
-article code {
-  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-}
-
-/* 表格：轻边框、舒适单元格 */
-article table {
-  width: 100%;
-  margin: 1.8em 0 2.2em;
-  border-collapse: collapse;
-  font-size: 0.9em;
-  line-height: 1.7;
-}
-
-article th,
-article td {
-  padding: 0.72em 0.85em;
-  border-bottom: 1px solid var(--editorial-rule);
-  text-align: left;
-}
-
-article th {
-  color: var(--editorial-ink);
-  font-weight: 600;
-  background: var(--editorial-soft);
-}
-
-/* 右侧目录与正文保持克制，不改变其布局 */
-.sidebar.right {
+#quartz-body .sidebar.right h3 {
   font-size: 0.84rem;
-  line-height: 1.7;
+  font-weight: 600;
+  color: var(--site-muted);
 }
 
-/* 暗色模式：降低分割线和浅底色的亮度 */
-[saved-theme="dark"] {
-  --editorial-rule: color-mix(in srgb, var(--gray) 30%, transparent);
-  --editorial-soft: color-mix(in srgb, var(--lightgray) 30%, var(--light));
-  --editorial-muted: color-mix(in srgb, var(--darkgray) 88%, transparent);
-}
-
-[saved-theme="dark"] article h1,
-[saved-theme="dark"] article h2,
-[saved-theme="dark"] article h3,
-[saved-theme="dark"] article h4,
-[saved-theme="dark"] article strong,
-[saved-theme="dark"] article b {
-  color: var(--dark);
-}
-
-/* 小屏：保留杂志式留白，但避免挤压可读宽度 */
 @media (max-width: 800px) {
   :root {
     --reading-width: 100%;
     --reading-size: 16px;
-    --reading-line: 1.9;
+    --reading-line: 1.85;
   }
 
-  #quartz-body .center {
-    padding-top: 1rem;
-  }
-
+  #quartz-body .page-header,
   #quartz-body .center article {
-    padding-inline: 1.15rem;
-  }
-
-  article h1 {
-    max-width: none;
-    margin-bottom: 1.25em;
-    padding-bottom: 0.65em;
-    font-size: clamp(1.75rem, 7vw, 2.15rem);
-    line-height: 1.38;
-  }
-
-  article h2 {
-    margin-top: 2.65em;
-    font-size: 1.28rem;
-  }
-
-  article h3 {
-    margin-top: 1.9em;
-    font-size: 1.08rem;
-  }
-
-  article figure {
-    margin-block: 2em;
-  }
-
-  article pre {
-    padding: 0.95em;
-    font-size: 0.8em;
-  }
-
-  article table {
-    display: block;
-    overflow-x: auto;
+    padding-inline: 1.05rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  article a {
+  .search .search-button,
+  .darkmode,
+  .readermode {
     transition: none;
-  }
-}
-
-/* =========================================
-   v4 Magazine Title — 大字杂志式文章标题
-   覆盖前面较保守的 h1 设置
-   ========================================= */
-
-#quartz-body .center article > h1,
-#quartz-body .center article h1.article-title,
-#quartz-body .center article > header h1 {
-  max-width: 900px;
-  margin: 0.28em 0 0.72em;
-  padding: 0 0 0.38em;
-  border: 0;
-  font-size: clamp(2.55rem, 5.2vw, 3.65rem);
-  font-weight: 750;
-  line-height: 1.2;
-  letter-spacing: -0.055em;
-  color: var(--dark);
-  text-wrap: pretty;
-}
-
-/* 标题下方短线：像杂志专题标题的视觉收尾 */
-#quartz-body .center article > h1::after,
-#quartz-body .center article h1.article-title::after,
-#quartz-body .center article > header h1::after {
-  content: "";
-  display: block;
-  width: 2.6rem;
-  height: 3px;
-  margin-top: 0.62em;
-  border-radius: 2px;
-  background: var(--secondary);
-  opacity: 0.85;
-}
-
-@media (max-width: 800px) {
-  #quartz-body .center article > h1,
-  #quartz-body .center article h1.article-title,
-  #quartz-body .center article > header h1 {
-    margin-top: 0.2em;
-    margin-bottom: 0.9em;
-    padding-bottom: 0.3em;
-    font-size: clamp(2.05rem, 9vw, 2.8rem);
-    line-height: 1.25;
-    letter-spacing: -0.045em;
-  }
-
-  #quartz-body .center article > h1::after,
-  #quartz-body .center article h1.article-title::after,
-  #quartz-body .center article > header h1::after {
-    width: 2.1rem;
-    height: 2px;
-    margin-top: 0.55em;
   }
 }
