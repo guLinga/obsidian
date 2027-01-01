@@ -402,12 +402,14 @@ function convertMarkdown(text, currentRel, index) {
       return `[${label}](${href})`
     })
 
-    // 把并非真实地址的 Markdown 链接还原成正文，避免被当成站内死链
+    // 附件链接改成站点可访问路径；并非真实地址的链接还原成正文，避免被当成站内死链
     out = out.replace(/(!?)\[([^\]]*)\]\(([^)]+)\)/g, (full, bang, text, href) => {
       if (bang) return full
       const target = href.trim()
       if (/^(https?:|mailto:|tel:|#|\/)/i.test(target)) return full
       if (/^(?:\.\.?\/)/.test(target)) return full
+      const asset = existingAsset(target, currentRel, index)
+      if (asset) return `[${text}](${encodeHref(asset)})`
       if (/\.(?:md|html?|png|jpe?g|gif|webp|svg|pdf)(?:[?#].*)?$/i.test(target)) return full
       return `${text}（${target}）`
     })
