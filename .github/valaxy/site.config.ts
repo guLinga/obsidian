@@ -7,7 +7,7 @@ export default defineSiteConfig({
   lang: 'zh-CN',
   timezone: 'Asia/Shanghai',
   title: '忽略不计',
-  subtitle: '我所有的一切你都可以忽略不计\n荣耀、羞辱、恶名、美名、思想、表达、拥有、失去\n甚至我的喜悲你也可以忽略不计\n但所有都无法阻挡我所想要成为的:\n“我爱你仅仅因为我爱你”',
+  subtitle: '我所有的一切你都可以忽略不计\n荣耀、羞辱、恶名、美名、思想、表达、拥有、失去\n甚至我的喜悲你也可以忽略不计\n但我希望的是这一切都无法动摇我的决心\n“我爱你仅仅因为我爱你”',
   author: {
     name: '五亿个小铃铛',
     avatar: '/avatar.jpg',
