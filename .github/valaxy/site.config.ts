@@ -14,7 +14,7 @@ export default defineSiteConfig({
     link: 'https://gulinga.github.io/obsidian/',
     status: {
       emoji: '☁️',
-      message: '',
+      message: '你也走了很远的路吧',
     },  
   },
   description: '',
