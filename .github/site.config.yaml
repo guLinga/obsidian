@@ -1,0 +1,10 @@
+# 站点发布配置
+# framework 控制 GitHub Pages 使用哪套主题：
+#   quartz  当前 Quartz 站点（Obsidian 风格）
+#   yun     云游君 Valaxy 主题（valaxy-theme-yun）
+framework: yun
+
+site:
+  title: 忽略不计
+  # GitHub Pages 项目站，不要加 https://
+  baseUrl: gulinga.github.io/obsidian

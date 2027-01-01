@@ -1,1 +1,11 @@
 .DS_Store
+.github/valaxy/node_modules
+.github/valaxy/dist
+.github/valaxy/.valaxy
+.github/valaxy/pages/index.md
+.github/valaxy/pages/posts
+.github/valaxy/public/attachments
+.github/valaxy/public/avatar.jpeg
+.github/valaxy/public/atom.xml
+.github/valaxy/public/feed.xml
+.github/valaxy/public/feed.json

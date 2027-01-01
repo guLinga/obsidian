@@ -1,0 +1,27 @@
+{
+  "name": "obsidian-valaxy-yun",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.26.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "prepare:content": "node prepare-content.mjs",
+    "dev": "node prepare-content.mjs && valaxy",
+    "build": "node prepare-content.mjs && valaxy build --ssg",
+    "build:ssg": "node prepare-content.mjs && valaxy build --ssg",
+    "serve": "vite preview"
+  },
+  "dependencies": {
+    "valaxy": "1.8.0",
+    "valaxy-theme-yun": "1.8.0",
+    "vue": "^3.5.41",
+    "vue-router": "^5.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}

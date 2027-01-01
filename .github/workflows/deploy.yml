@@ -26,21 +26,50 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Read site framework
+        id: site
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          from pathlib import Path
+          text = Path(".github/site.config.yaml").read_text(encoding="utf-8")
+          framework = "quartz"
+          for line in text.splitlines():
+              stripped = line.split("#", 1)[0].strip()
+              if stripped.startswith("framework:"):
+                  framework = stripped.split(":", 1)[1].strip().strip("\"'")
+                  break
+          if framework not in {"quartz", "yun"}:
+              raise SystemExit(f"ERROR: unsupported framework {framework!r}, use quartz or yun")
+          print(f"framework={framework}")
+          Path("/tmp/site-framework").write_text(framework, encoding="utf-8")
+          PY
+          echo "framework=$(cat /tmp/site-framework)" >> "$GITHUB_OUTPUT"
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
+      - name: Setup pnpm
+        if: steps.site.outputs.framework == 'yun'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.26.0
+
       - name: Clone Quartz 5.2.2
+        if: steps.site.outputs.framework == 'quartz'
         run: |
           set -euo pipefail
           git clone --depth 1 --branch v5.2.2 https://github.com/jackyzha0/quartz.git "$RUNNER_TEMP/quartz"
 
       - name: Install Quartz dependencies
+        if: steps.site.outputs.framework == 'quartz'
         working-directory: ${{ runner.temp }}/quartz
         run: npm ci
 
       - name: Patch explorer for read:true markers
+        if: steps.site.outputs.framework == 'quartz'
         run: |
           set -euo pipefail
           python3 <<'PY'
@@ -72,6 +101,7 @@ jobs:
           PY
 
       - name: Prepare content and config
+        if: steps.site.outputs.framework == 'quartz'
         run: |
           set -euo pipefail
           Q="$RUNNER_TEMP/quartz"
@@ -124,10 +154,12 @@ jobs:
           PY
 
       - name: Build Quartz
+        if: steps.site.outputs.framework == 'quartz'
         working-directory: ${{ runner.temp }}/quartz
         run: npx quartz build --config quartz.config.yaml -o "$GITHUB_WORKSPACE/_site" -v
 
       - name: Slim contentIndex.json and inject read flags
+        if: steps.site.outputs.framework == 'quartz'
         run: |
           set -euo pipefail
           python3 <<'PY'
@@ -198,6 +230,42 @@ jobs:
               f"{before/1024/1024:.2f}MB -> {after/1024/1024:.2f}MB"
           )
           PY
+
+      - name: Prepare Valaxy Yun site
+        if: steps.site.outputs.framework == 'yun'
+        run: |
+          set -euo pipefail
+          V="$RUNNER_TEMP/valaxy"
+          rm -rf "$V"
+          mkdir -p "$V"
+          rsync -a \
+            --exclude 'node_modules/' \
+            --exclude 'dist/' \
+            --exclude '.valaxy/' \
+            --exclude 'pages/posts/' \
+            --exclude 'pages/index.md' \
+            --exclude 'public/attachments/' \
+            .github/valaxy/ "$V/"
+          node "$V/prepare-content.mjs" --vault "$GITHUB_WORKSPACE" --valaxy "$V"
+
+      - name: Install Valaxy dependencies
+        if: steps.site.outputs.framework == 'yun'
+        working-directory: ${{ runner.temp }}/valaxy
+        run: pnpm install
+
+      - name: Build Valaxy Yun
+        if: steps.site.outputs.framework == 'yun'
+        working-directory: ${{ runner.temp }}/valaxy
+        env:
+          VALAXY_BASE: /obsidian/
+        run: |
+          set -euo pipefail
+          pnpm exec valaxy build --ssg
+          # GitHub Pages 直接打开分类/归档等前端路由时回退到首页
+          cp dist/index.html dist/404.html
+          rm -rf "$GITHUB_WORKSPACE/_site"
+          mkdir -p "$GITHUB_WORKSPACE/_site"
+          cp -R dist/. "$GITHUB_WORKSPACE/_site/"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

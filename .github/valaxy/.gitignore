@@ -1,0 +1,26 @@
+node_modules
+dist
+dist-ssr
+.valaxy
+.vite-ssg-dist
+.vite-ssg-temp
+valaxy-fuse-list.json
+pages/index.md
+pages/posts
+public/attachments
+public/avatar.jpeg
+public/atom.xml
+public/feed.xml
+public/feed.json
+components.d.ts
+*.log
+.DS_Store
+
+# valaxy rss
+public/feed.xml
+
+# valaxy rss
+public/atom.xml
+
+# valaxy rss
+public/feed.json
