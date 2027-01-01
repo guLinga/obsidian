@@ -66,6 +66,61 @@ function parseFrontmatter(text) {
   return { data, body, raw }
 }
 
+function unquoteYaml(value) {
+  return String(value).trim().replace(/^["']|["']$/g, "")
+}
+
+function parseYamlList(raw, key) {
+  const lines = String(raw || "").split("\n")
+  const items = []
+  for (let i = 0; i < lines.length; i++) {
+    const match = lines[i].match(new RegExp(`^${key}:\\s*(.*)$`))
+    if (!match) continue
+    const rest = match[1].trim()
+    if (rest.startsWith("[") && rest.endsWith("]")) {
+      for (const part of rest.slice(1, -1).split(",")) {
+        const item = unquoteYaml(part)
+        if (item) items.push(item)
+      }
+    } else if (rest) {
+      items.push(unquoteYaml(rest))
+    } else {
+      for (let j = i + 1; j < lines.length; j++) {
+        const itemMatch = lines[j].match(/^\s+-\s+(.*)$/)
+        if (!itemMatch) break
+        const item = unquoteYaml(itemMatch[1])
+        if (item) items.push(item)
+      }
+    }
+    break
+  }
+  return items
+}
+
+function uniqueList(list) {
+  const seen = new Set()
+  const out = []
+  for (const item of list) {
+    if (!item || seen.has(item)) continue
+    seen.add(item)
+    out.push(item)
+  }
+  return out
+}
+
+function isTruthyFlag(value) {
+  return /^(true|yes|1)$/i.test(String(value || "").trim())
+}
+
+function collectTags(parsed) {
+  const tags = [
+    ...parseYamlList(parsed.raw, "tags"),
+    ...parseYamlList(parsed.raw, "categories"),
+  ]
+  if (isTruthyFlag(parsed.data.read)) tags.push("已读")
+  return uniqueList(tags)
+}
+
 function yamlEscape(value) {
   const text = String(value)
   if (text === "") return '""'
@@ -95,6 +150,12 @@ function appendCategories(lines, categories) {
   for (const item of list) lines.push(`  - ${yamlEscape(item)}`)
 }
 
+function appendTags(lines, tags) {
+  if (!tags.length) return
+  lines.push("tags:")
+  for (const tag of tags) lines.push(`  - ${yamlEscape(tag)}`)
+}
+
 function gitDate(relPath) {
   try {
     const out = execFileSync("git", ["log", "--follow", "--format=%cs", "--reverse", "--", relPath], {
@@ -121,11 +182,11 @@ function stripExt(name) {
   return name.replace(/\.(?:md|png|jpe?g|gif|webp|svg|pdf)$/i, "")
 }
 
-// Valaxy SSG 会把路径中的 `.` 当成扩展名，目录/文件名里的点需要先替换掉
+// Valaxy SSG 会把路径中的 `.` 当成扩展名；`&` 会截断 URL，目录/文件名里这些字符需要先替换掉
 function safeRel(relPath) {
   return relPath
     .split("/")
-    .map((segment) => segment.replaceAll(".", "-"))
+    .map((segment) => segment.replaceAll(".", "-").replaceAll("&", "-"))
     .join("/")
 }
 
@@ -201,10 +262,65 @@ function noteHref(noteRel) {
 }
 
 function convertOutsideCode(text, convert) {
-  const parts = text.split(/(```[\s\S]*?```|`[^`]*`)/g)
+  const parts = text.split(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`]*`)/g)
   return parts
     .map((part, i) => (i % 2 === 1 ? part : convert(part)))
     .join("")
+}
+
+const HTML_TAGS = new Set([
+  "a", "abbr", "address", "area", "article", "aside", "audio", "b", "base", "bdi", "bdo",
+  "blockquote", "body", "br", "button", "canvas", "caption", "cite", "code", "col", "colgroup",
+  "data", "datalist", "dd", "del", "details", "dfn", "dialog", "div", "dl", "dt", "em", "embed",
+  "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6",
+  "head", "header", "hgroup", "hr", "html", "i", "iframe", "img", "input", "ins", "kbd", "label",
+  "legend", "li", "link", "main", "map", "mark", "menu", "meta", "meter", "nav", "noscript",
+  "object", "ol", "optgroup", "option", "output", "p", "picture", "pre", "progress", "q", "rp",
+  "rt", "ruby", "s", "samp", "script", "section", "select", "slot", "small", "source", "span",
+  "strong", "style", "sub", "summary", "sup", "table", "tbody", "td", "template", "textarea",
+  "tfoot", "th", "thead", "time", "title", "tr", "track", "u", "ul", "var", "video", "wbr",
+  "font", "svg", "path", "g", "rect", "text", "tspan", "use", "polyline", "circle", "line",
+  "ellipse", "defs",
+])
+
+function escapeHtml(text) {
+  return text.replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+}
+
+function looksLikeTsGeneric(inner) {
+  const trimmed = inner.trim()
+  if (!trimmed || trimmed.startsWith("/")) return false
+  if (HTML_TAGS.has(trimmed.toLowerCase())) return false
+  return /^[A-Za-z_][\w\s,.[\]|&]*$/.test(trimmed)
+}
+
+// Hexo 旧文里常见未闭合锚点、font 包裹 Markdown，Vue 模板会直接编译失败。
+function normalizeHtmlForVue(chunk) {
+  let out = chunk.replace(/<p(\s[^>]*)?>([^<\n]*)<p>/gi, "<p$1>$2</p>")
+  out = out.replace(/<font\b([^>]*)>([\s\S]*?)<\/font>/gi, (_, attrs, inner) => {
+    const color = /\bcolor\s*=\s*(["']?)([^"'>\s]+)\1/i.exec(attrs)
+    const style = color ? ` style="color:${color[2]}"` : ""
+    if (inner.includes("\n"))
+      return `<div${style}>\n\n${inner.trim()}\n\n</div>`
+    return `<span${style}>${inner}</span>`
+  })
+  return out
+}
+
+// Valaxy 会把 Markdown 编译成 Vue 模板。正文里未闭合的 <string>、<Type> 会被当成标签。
+function escapeVueUnsafeTags(chunk) {
+  let out = chunk.replace(/\b([A-Za-z_][\w.]*)<([^>\n]+)>/g, (full, _name, inner) => {
+    if (!looksLikeTsGeneric(inner)) return full
+    return escapeHtml(full)
+  })
+  out = out.replace(/<([A-Za-z][\w:-]*)(\s[^>\n]*)?>/g, (full, name) => {
+    if (full.endsWith("/>")) return full
+    if (HTML_TAGS.has(name.toLowerCase())) return full
+    const close = new RegExp(`</${name}\\s*>`, "i")
+    if (close.test(chunk)) return full
+    return escapeHtml(full)
+  })
+  return out
 }
 
 function convertMarkdown(text, currentRel, index) {
@@ -237,7 +353,7 @@ function convertMarkdown(text, currentRel, index) {
       return `${text}（${target}）`
     })
 
-    return out
+    return escapeVueUnsafeTags(normalizeHtmlForVue(out))
   })
 }
 
@@ -256,7 +372,7 @@ function writeNote(srcRel, destRel, index, extra = {}) {
   const lines = ["---", `title: ${yamlEscape(title)}`, `date: ${date}`]
   if (extra.layout) lines.push(`layout: ${extra.layout}`)
   appendCategories(lines, category)
-  if (parsed.data.read) lines.push("tags:", "  - 已读")
+  appendTags(lines, collectTags(parsed))
   lines.push("---", "", converted)
   fs.writeFileSync(dest, lines.join("\n"), "utf8")
 }
@@ -271,9 +387,9 @@ function copyAttachments(index) {
     fs.copyFileSync(src, dest)
   }
 
-  const avatarSrc = path.join(vaultRoot, "attachments", "ignore.jpeg")
+  const avatarSrc = path.join(vaultRoot, "attachments", "picture.jpg")
   if (fs.existsSync(avatarSrc))
-    fs.copyFileSync(avatarSrc, path.join(destRoot, "avatar.jpeg"))
+    fs.copyFileSync(avatarSrc, path.join(destRoot, "avatar.jpg"))
 }
 
 function resetGenerated() {

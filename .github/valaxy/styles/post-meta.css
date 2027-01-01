@@ -1,0 +1,30 @@
+.yun-card-actions {
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.post-categories {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.post-category.yun-post-badge {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.post-category.yun-post-badge span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-tags {
+  flex-shrink: 0;
+  max-width: 100%;
+}
