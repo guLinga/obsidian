@@ -124,7 +124,13 @@ function collectTags(parsed) {
 function yamlEscape(value) {
   const text = String(value)
   if (text === "") return '""'
-  if (/[:#{}[\],&*?|<>=!%@`]/.test(text) || /^\s|\s$/.test(text))
+  if (
+    /[:#{}[\],&*?|<>=!%@`]/.test(text)
+    || /^\s|\s$/.test(text)
+    || /^(?:~|null|true|false|yes|no|on|off)$/i.test(text)
+    || /^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i.test(text)
+    || /^0x[\da-f]+$/i.test(text)
+  )
     return JSON.stringify(text)
   return text
 }
@@ -154,6 +160,23 @@ function appendTags(lines, tags) {
   if (!tags.length) return
   lines.push("tags:")
   for (const tag of tags) lines.push(`  - ${yamlEscape(tag)}`)
+}
+
+function normalizeDate(value) {
+  const text = String(value || "").trim().replace(/^["']|["']$/g, "")
+  const match = text.match(/^(\d{4})-(\d{2})-(\d{2})/)
+  if (!match) return ""
+  const year = Number(match[1])
+  const month = Number(match[2])
+  const day = Number(match[3])
+  const utc = new Date(Date.UTC(year, month - 1, day))
+  if (
+    utc.getUTCFullYear() !== year
+    || utc.getUTCMonth() !== month - 1
+    || utc.getUTCDate() !== day
+  )
+    return ""
+  return `${match[1]}-${match[2]}-${match[3]}`
 }
 
 function gitDate(relPath) {
@@ -256,6 +279,32 @@ function resolveAsset(target, index) {
   return cleaned
 }
 
+function existingAsset(target, currentRel, index) {
+  let cleaned = target.trim().replace(/^<|>$/g, "")
+  try {
+    cleaned = decodeURIComponent(cleaned)
+  } catch {
+    // keep original when the path is not URI-encoded
+  }
+  cleaned = cleaned.replace(/\\/g, "/").replace(/^\.\//, "").replace(/^\//, "")
+  if (!cleaned || cleaned.endsWith("/")) return null
+
+  const candidates = [cleaned]
+  if (cleaned.startsWith("images/"))
+    candidates.push(`attachments/old-site/${cleaned.slice("images/".length)}`)
+  if (currentRel)
+    candidates.push(path.posix.normalize(path.posix.join(path.posix.dirname(currentRel), cleaned)))
+
+  for (const candidate of candidates) {
+    if (index.assets.includes(candidate)) return candidate
+  }
+
+  // 带目录的路径只按原路径匹配，避免 5.png 这类通用文件名误绑到别的文章配图。
+  if (cleaned.includes("/")) return null
+  const resolved = resolveAsset(cleaned, index)
+  return index.assets.includes(resolved) ? resolved : null
+}
+
 function noteHref(noteRel) {
   if (noteRel === "index.md") return encodeHref("posts/忽略不计")
   return encodeHref(`posts/${safeRel(stripExt(noteRel))}`)
@@ -334,6 +383,16 @@ function convertMarkdown(text, currentRel, index) {
       return `![${alt}](${href})`
     })
 
+    // Markdown 图片会被编译成模块导入；旧站 /images 路径和缺失文件会让 SSG 构建失败。
+    out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (full, alt, href) => {
+      const raw = href.trim()
+      const target = raw.replace(/\s+(?:"[^"]*"|'[^']*')\s*$/, "")
+      if (/^(https?:|data:|mailto:)/i.test(target)) return full
+      const asset = existingAsset(target, currentRel, index)
+      if (!asset) return alt
+      return `![${alt}](${encodeHref(asset)})`
+    })
+
     out = out.replace(/#?\[\[([^\]|#]+)(?:#([^\]|]+))?(?:\|([^\]]+))?\]\]/g, (full, target, heading, alias) => {
       const note = resolveNote(target, currentRel, index)
       const label = alias || target
@@ -365,7 +424,7 @@ function writeNote(srcRel, destRel, index, extra = {}) {
   const original = fs.readFileSync(src, "utf8")
   const parsed = parseFrontmatter(original)
   const title = extra.title || parsed.data.title || path.posix.basename(stripExt(srcRel))
-  const date = parsed.data.date || gitDate(srcRel)
+  const date = normalizeDate(parsed.data.date) || gitDate(srcRel)
   const category = extra.categories || folderCategories(srcRel)
   const converted = convertMarkdown(parsed.body, srcRel, index)
 
