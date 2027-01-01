@@ -60,7 +60,8 @@ export default defineValaxyConfig<ThemeConfig>({
       },
     ],
     footer: {
-      since: 2026,
+      since: 2020,
+      powered: false,
       icon: {
         url: 'https://gulinga.github.io/obsidian/',
         title: '忽略不计',
