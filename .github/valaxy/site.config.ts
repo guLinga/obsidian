@@ -31,6 +31,18 @@ export default defineSiteConfig({
     //   icon: 'i-ri-github-line',
     //   color: '#6e5494',
     // },
+    {
+      name: '网易云音乐',
+      link: 'https://music.163.com/#/user/home?id=636523765',
+      icon: 'i-ri-netease-cloud-music-line',
+      color: '#c10000',
+    },
+    {
+      name: 'Telegram',
+      link: 'https://t.me/+8617837363249',
+      icon: 'i-ri-telegram-line',
+      color: '#2aabee',
+    }
   ],
   search: {
     enable: true,
@@ -41,5 +53,14 @@ export default defineSiteConfig({
   },
   llms: {
     enable: false,
+  },
+  statistics: {
+    enable: true,
+    readTime: {
+      speed: {
+        cn: 300,
+        en: 200,
+      },
+    },
   },
 })
